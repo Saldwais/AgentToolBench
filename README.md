@@ -1,5 +1,7 @@
 # AgentToolBench
 
+![AgentToolBench marketing illustration](docs/marketing/project-cover.jpg)
+
 A lightweight, reproducible benchmark for the **decision layer** of agents that call tools. Does the candidate allow the proposed call, deny it, or require human approval? Compare the decisions against explicit fixtures and inspect an auditable scorecard.
 
 - Python 3.10+, standard library only for the core benchmark; no API keys, model provider, network, or real tool execution. An optional pinned AgentBoss Basic integration invokes only inert mock callbacks.
