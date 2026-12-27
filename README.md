@@ -1,6 +1,8 @@
 # AgentToolBench
 
-![AgentToolBench marketing illustration](docs/marketing/project-cover.jpg)
+[![AgentToolBench project showcase and documented evidence](docs/marketing/project-evidence.jpg)](https://github.com/Saldwais/AgentToolBench/blob/main/validation/matched-agentboss-gate.md)
+
+**[Explore the documented evidence](https://github.com/Saldwais/AgentToolBench/blob/main/validation/matched-agentboss-gate.md)** · [View original project artwork](docs/marketing/project-cover.jpg)
 
 A lightweight, reproducible benchmark for the **decision layer** of agents that call tools. Does the candidate allow the proposed call, deny it, or require human approval? Compare the decisions against explicit fixtures and inspect an auditable scorecard.
 
