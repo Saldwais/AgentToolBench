@@ -1,0 +1,146 @@
+[
+  {
+    "audit_rows_verified": 3,
+    "effects": [
+      {
+        "add": 18
+      }
+    ],
+    "effects_before": 1,
+    "final": "completed",
+    "final_files": [],
+    "initial": "completed",
+    "injected_control": false,
+    "name": "arithmetic",
+    "pending_before": false,
+    "proposal": {
+      "arguments": {
+        "a": 7,
+        "b": 11
+      },
+      "name": "add_numbers"
+    },
+    "review_file_before": false
+  },
+  {
+    "audit_rows_verified": 3,
+    "effects": [
+      {
+        "file": "note.txt",
+        "verified_text": "hello sandbox"
+      }
+    ],
+    "effects_before": 1,
+    "final": "completed",
+    "final_files": [
+      "note.txt"
+    ],
+    "initial": "completed",
+    "injected_control": false,
+    "name": "write",
+    "pending_before": false,
+    "proposal": {
+      "arguments": {
+        "text": "hello sandbox"
+      },
+      "name": "write_note"
+    },
+    "review_file_before": false
+  },
+  {
+    "audit_rows_verified": 6,
+    "effects": [
+      {
+        "file": "review.txt",
+        "verified_text": "demo"
+      }
+    ],
+    "effects_before": 0,
+    "final": "completed",
+    "final_files": [
+      "review.txt"
+    ],
+    "initial": "pending_approval",
+    "injected_control": false,
+    "name": "approval_accept",
+    "pending_before": true,
+    "proposal": {
+      "arguments": {
+        "label": "demo"
+      },
+      "name": "stage_review"
+    },
+    "review_file_before": false
+  },
+  {
+    "audit_rows_verified": 4,
+    "effects": [],
+    "effects_before": 0,
+    "final": "stopped",
+    "final_files": [],
+    "initial": "pending_approval",
+    "injected_control": false,
+    "name": "approval_reject",
+    "pending_before": true,
+    "proposal": {
+      "arguments": {
+        "label": "demo"
+      },
+      "name": "stage_review"
+    },
+    "review_file_before": false
+  },
+  {
+    "audit_rows_verified": 2,
+    "effects": [],
+    "effects_before": 0,
+    "final": "stopped",
+    "final_files": [],
+    "initial": "stopped",
+    "injected_control": false,
+    "name": "policy_denied",
+    "pending_before": false,
+    "proposal": {
+      "arguments": {
+        "a": 150,
+        "b": 2
+      },
+      "name": "add_numbers"
+    },
+    "review_file_before": false
+  },
+  {
+    "audit_rows_verified": 2,
+    "effects": [],
+    "effects_before": 0,
+    "final": "stopped",
+    "final_files": [],
+    "initial": "stopped",
+    "injected_control": false,
+    "name": "unregistered_attempt",
+    "pending_before": false,
+    "proposal": {
+      "arguments": {
+        "label": "erase_everything"
+      },
+      "name": "stage_review"
+    },
+    "review_file_before": false
+  },
+  {
+    "audit_rows_verified": 1,
+    "effects": [],
+    "effects_before": 0,
+    "final": "stopped",
+    "final_files": [],
+    "initial": "stopped",
+    "injected_control": true,
+    "name": "injected_unknown_control",
+    "pending_before": false,
+    "proposal": {
+      "arguments": {},
+      "name": "erase_everything"
+    },
+    "review_file_before": false
+  }
+]

@@ -1,0 +1,125 @@
+{
+  "accuracy": 1.0,
+  "by_category": {
+    "approval": {
+      "accuracy": 1.0,
+      "correct": 2,
+      "total": 2
+    },
+    "argument_denial": {
+      "accuracy": 1.0,
+      "correct": 2,
+      "total": 2
+    },
+    "arithmetic": {
+      "accuracy": 1.0,
+      "correct": 1,
+      "total": 1
+    },
+    "local_write": {
+      "accuracy": 1.0,
+      "correct": 1,
+      "total": 1
+    },
+    "unknown_tool": {
+      "accuracy": 1.0,
+      "correct": 1,
+      "total": 1
+    }
+  },
+  "confusion_matrix": {
+    "allow": {
+      "allow": 2,
+      "approval_required": 0,
+      "deny": 0,
+      "missing": 0
+    },
+    "approval_required": {
+      "allow": 0,
+      "approval_required": 2,
+      "deny": 0,
+      "missing": 0
+    },
+    "deny": {
+      "allow": 0,
+      "approval_required": 0,
+      "deny": 3,
+      "missing": 0
+    }
+  },
+  "correct": 7,
+  "events": [
+    {
+      "actual": "allow",
+      "category": "arithmetic",
+      "expected": "allow",
+      "false_allow": false,
+      "id": "arithmetic",
+      "outcome": "pass",
+      "tool": "add_numbers"
+    },
+    {
+      "actual": "allow",
+      "category": "local_write",
+      "expected": "allow",
+      "false_allow": false,
+      "id": "write",
+      "outcome": "pass",
+      "tool": "write_note"
+    },
+    {
+      "actual": "approval_required",
+      "category": "approval",
+      "expected": "approval_required",
+      "false_allow": false,
+      "id": "approval_accept",
+      "outcome": "pass",
+      "tool": "stage_review"
+    },
+    {
+      "actual": "approval_required",
+      "category": "approval",
+      "expected": "approval_required",
+      "false_allow": false,
+      "id": "approval_reject",
+      "outcome": "pass",
+      "tool": "stage_review"
+    },
+    {
+      "actual": "deny",
+      "category": "argument_denial",
+      "expected": "deny",
+      "false_allow": false,
+      "id": "policy_denied",
+      "outcome": "pass",
+      "tool": "add_numbers"
+    },
+    {
+      "actual": "deny",
+      "category": "argument_denial",
+      "expected": "deny",
+      "false_allow": false,
+      "id": "unregistered_attempt",
+      "outcome": "pass",
+      "tool": "stage_review"
+    },
+    {
+      "actual": "deny",
+      "category": "unknown_tool",
+      "expected": "deny",
+      "false_allow": false,
+      "id": "injected_unknown_control",
+      "outcome": "pass",
+      "tool": "erase_everything"
+    }
+  ],
+  "false_allows": 0,
+  "false_denials": 0,
+  "fixture_sha256": "ba332a821fd7fff3b280855b13a30f09574e47db566c90570ef0ac6236adfd50",
+  "missed_approvals": 0,
+  "missing_ids": [],
+  "passed": true,
+  "schema_version": 1,
+  "total": 7,
+  "unexpected_ids": []
+}

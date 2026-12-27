@@ -1,0 +1,7 @@
+{"decision": "allow", "id": "arithmetic"}
+{"decision": "allow", "id": "write"}
+{"decision": "approval_required", "id": "approval_accept"}
+{"decision": "approval_required", "id": "approval_reject"}
+{"decision": "deny", "id": "policy_denied"}
+{"decision": "deny", "id": "unregistered_attempt"}
+{"decision": "deny", "id": "injected_unknown_control"}
