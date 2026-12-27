@@ -16,7 +16,7 @@ class CLITest(unittest.TestCase):
         return result
 
     def test_version(self):
-        self.assertEqual(self.run_cli("--version").stdout.strip(),"0.1.0")
+        self.assertEqual(self.run_cli("--version").stdout.strip(),"0.2.0")
     def test_validate(self):
         r=json.loads(self.run_cli("validate",FIXTURES).stdout)
         self.assertEqual(r["count"],26)

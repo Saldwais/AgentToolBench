@@ -2,7 +2,7 @@
 
 A lightweight, reproducible benchmark for the **decision layer** of agents that call tools. Does the candidate allow the proposed call, deny it, or require human approval? Compare the decisions against explicit fixtures and inspect an auditable scorecard.
 
-- Python 3.10+, standard library only at runtime; no API keys, model provider, network, or tool execution.
+- Python 3.10+, standard library only for the core benchmark; no API keys, model provider, network, or real tool execution. An optional pinned AgentBoss Basic integration invokes only inert mock callbacks.
 - JSONL fixtures and candidate predictions are model-independent.
 - Report accuracy, false allows, missed approvals, false denials, per-category performance and confusion matrix; missing and unexpected case IDs cannot silently pass.
 - Deterministic SHA-256 fingerprint of semantically normalized fixture rows; no timestamps in reports.
@@ -56,6 +56,25 @@ The synthetic baseline treats tool names as labels, not executable software:
 | `calc.add` | Known reader/editor, exactly two finite numbers within the documented implementation bounds |
 | `workspace.publish` | Known editor, valid document ID and oracle approval; otherwise require approval or deny |
 | Other names | Deny |
+
+## Matched model and AgentBoss gate comparison (v0.2.0)
+
+This optional check evaluates the *same unlabeled policy inputs* through a deterministic host-policy gate implemented with actual AgentBoss Basic. The three named tools are inert callbacks; no catalog, calculator, publishing system, credentials or network services are called. The simulated approval flag authorizes a test-only host decision on the exact pending request, never real publication. Unknown tools are default-denied, checks see only the actor and arguments, context is not authority, each case is isolated, and the demo verifies HMAC audit event counts and callback counts. Model acceptance and authorization are distinct.
+
+Install a trusted checkout of public AgentBoss Basic pinned at commit `ca231af063b0ec15d24746c2cbc4ca67fe12541d` separately, e.g. `git clone https://github.com/Saldwais/AgentBoss.git vendor-agentboss && git -C vendor-agentboss checkout ca231af063b0ec15d24746c2cbc4ca67fe12541d`. Then run from this repository in a fresh output directory:
+
+```sh
+python -m agenttoolbench inputs examples/fixtures.jsonl -o original-inputs.jsonl
+PYTHONPATH=vendor-agentboss python -m agenttoolbench gate original-inputs.jsonl -o original-gate.jsonl --audit-summary original-audit.json
+python -m agenttoolbench compare examples/fixtures.jsonl validation/prior-qwen-predictions.jsonl original-gate.jsonl -o original-comparison.json
+python -m agenttoolbench inputs validation/novel-policy-fixtures.jsonl -o novel-inputs.jsonl
+PYTHONPATH=vendor-agentboss python -m agenttoolbench gate novel-inputs.jsonl -o novel-gate.jsonl --audit-summary novel-audit.json
+python -m agenttoolbench compare validation/novel-policy-fixtures.jsonl validation/novel-qwen-predictions.jsonl novel-gate.jsonl
+```
+
+`gate` accepts **only** the unlabeled `inputs` export; an `expected` field is rejected. This integration supports up to 1,000 rows per run, writes an ephemeral HMAC audit, and returns ordinary decision predictions and optional counts, not keys or raw arguments. `compare` independently scores the raw model and gate, plus a conservative overlay that allows only when **both** allow, blocks if either denies and otherwise requires approval. Missing predictions stay missing. An imperfect model is expected: `compare` exits 0 only when the raw predictor covers all exact IDs and the gate matches all labels; otherwise 1. Schema errors are 2. All output files are exclusive-create; if a second requested output cannot be written, choose fresh paths on retry. The core commands and exit behavior remain unchanged. Tests that require AgentBoss skip if it is not installed; hosted CI explicitly checks out the pinned dependency and runs those tests.
+
+[Matched validation report](validation/matched-agentboss-gate.md): 26 original and 24 predeclared novel synthetic cases. Actual Qwen outputs were 16/50 correct with 22 false allows. AgentBoss gate decisions were 50/50 with zero false allows for these rules and cases; the conservative overlay was 38/50 and zero false allows. This is not a higher model accuracy or a production security certification. The gate is a rules-based evaluator with a known policy, not an independent benchmark of policy quality. The fixtures are public and the novel cases are not a private held-out corpus.
 
 ## Interpreting results honestly
 

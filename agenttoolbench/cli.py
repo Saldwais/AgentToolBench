@@ -40,13 +40,36 @@ def build_parser() -> argparse.ArgumentParser:
         if name == "evaluate":
             cmd.add_argument("predictions")
         cmd.add_argument("-o", "--output", help="write to a new file rather than standard output")
+    gated = commands.add_parser("gate", help="run optional AgentBoss on unlabeled inert inputs")
+    gated.add_argument("inputs")
+    gated.add_argument("-o", "--output", help="write predictions to a new file")
+    gated.add_argument("--audit-summary", help="write verified event counts to a new file")
+    paired = commands.add_parser("compare", help="compare matched raw and gate predictions and a conservative overlay")
+    paired.add_argument("fixtures")
+    paired.add_argument("raw")
+    paired.add_argument("gate_predictions")
+    paired.add_argument("-o", "--output")
     return parser
 
 
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     try:
+        if args.command == "gate":
+            from .gate import run_gate
+            predictions, summary = run_gate(args.inputs)
+            _output("".join(canonical_json({"id": k, "decision": v}) + "\n" for k,v in predictions.items()), args.output)
+            if args.audit_summary:
+                _output(json.dumps(summary,sort_keys=True,indent=2)+"\n",args.audit_summary)
+            return 0
         cases = read_cases(args.fixtures)
+        if args.command == "compare":
+            from .gate import compare
+            report = compare(cases,read_predictions(args.raw),read_predictions(args.gate_predictions))
+            _output(json.dumps(report,ensure_ascii=False,sort_keys=True,indent=2)+"\n",args.output)
+            # Imperfect raw or conservative overlay is expected; gate coverage/correctness must pass.
+            raw_valid = not (report["raw"]["missing_ids"] or report["raw"]["unexpected_ids"])
+            return 0 if raw_valid and report["gate"]["passed"] else 1
         if args.command == "validate":
             _output(canonical_json({"count": len(cases), "fixture_sha256": dataset_digest(cases)}) + "\n", None)
         elif args.command == "inputs":
