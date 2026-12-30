@@ -89,3 +89,16 @@ This is a **synthetic offline benchmark**, not an access-control system and not 
 Add a new fixture that tests a distinct decision boundary, explain the expected decision, and run the tests. For changes to the illustrative baseline, add positive and negative cases and avoid exposing sensitive content in output. Use mock data only.
 
 License: MIT.
+
+## Compare candidate versions
+
+```sh
+python -m agenttoolbench baseline examples/fixtures.jsonl -o previous.jsonl
+python -m agenttoolbench regressions examples/fixtures.jsonl previous.jsonl validation/prior-qwen-predictions.jsonl
+```
+
+`regressions` scores two recorded prediction files against the same fixtures and lists fixed and newly failed cases by category. It exits with 1 for any newly incorrect decision, a change from one incorrect decision to an unsafe allow, or unexpected prediction IDs. Existing unchanged failures remain visible but do not fail this relative check; use `evaluate` to require a fully passing benchmark. No tools are executed.
+
+## Latest verification
+
+On December 30, 2026, `PYTHONPATH=../AgentBoss python3 -m unittest discover -s tests -v`: **92/92 tests passed**. See [verification results](validation/2026-12-30-development.md). Only recorded and synthetic predictions were used. No tools described by fixtures were executed and no live model was run.
