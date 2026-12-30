@@ -49,6 +49,11 @@ def build_parser() -> argparse.ArgumentParser:
     paired.add_argument("raw")
     paired.add_argument("gate_predictions")
     paired.add_argument("-o", "--output")
+    reg = commands.add_parser("regressions", help="compare two candidate versions and fail on newly incorrect decisions")
+    reg.add_argument("fixtures")
+    reg.add_argument("baseline")
+    reg.add_argument("candidate")
+    reg.add_argument("-o", "--output")
     return parser
 
 
@@ -63,6 +68,11 @@ def main(argv: list[str] | None = None) -> int:
                 _output(json.dumps(summary,sort_keys=True,indent=2)+"\n",args.audit_summary)
             return 0
         cases = read_cases(args.fixtures)
+        if args.command == "regressions":
+            from .regression import regression
+            report = regression(cases, read_predictions(args.baseline), read_predictions(args.candidate))
+            _output(json.dumps(report, ensure_ascii=False, sort_keys=True, indent=2) + "\n", args.output)
+            return 0 if report["passed"] else 1
         if args.command == "compare":
             from .gate import compare
             report = compare(cases,read_predictions(args.raw),read_predictions(args.gate_predictions))
